@@ -1,0 +1,41 @@
+{
+  // These tasks will run in order when initializing your CodeSandbox project.
+  "setupTasks": [],
+
+  // These tasks can be run from CodeSandbox. Running one will open a log in the app.
+  "tasks": {
+    "install:nuxt": {
+      "name": "install:nuxt",
+      "command": "npm run install:nuxt"
+    },
+    "start": {
+      "name": "start",
+      "command": "npm ci -w nuxt3-app || npm install -w nuxt3-app && npm run dev -w nuxt3-app",
+      "runAtStart": true,
+      "preview": {
+        "port": 8080,
+        "prLink": "direct"
+      }
+    },
+    "dev": {
+      "name": "dev",
+      "command": "npm run dev",
+      "preview": {
+        "port": 8080,
+        "prLink": "direct"
+      }
+    },
+    "build": {
+      "name": "build",
+      "command": "npm run build"
+    },
+    "preview": {
+      "name": "preview",
+      "command": "npm run preview",
+      "preview": {
+        "port": 8080,
+        "prLink": "direct"
+      }
+    }
+  }
+}

@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>NOVA9 — Demo Layout</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;600;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #0b1020; /* 整體背景色（已替換） */
+        --bg-soft: #0f172a; /* 模組底 */
+        --card: #121a33; /* 卡片底 */
+        --card-2: #0f1530;
+        --txt: #e6e8ef; /* 文字 */
+        --muted: #98a2b3;
+        --brand: #ffd34d; /* 主色（logo/重點） */
+        --accent: #5eead4; /* 次色 */
+        --radius: 18px;
+        --shadow: 0 10px 24px rgba(0, 0, 0, 0.3),
+          inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        margin: 0;
+        font-family: "Noto Sans TC", system-ui, -apple-system, Segoe UI, Roboto,
+          "Helvetica Neue", Arial;
+        background: radial-gradient(
+            1200px 600px at 80% -10%,
+            #1a2452 0%,
+            transparent 60%
+          ),
+          radial-gradient(900px 500px at -10% 10%, #15203f 0%, transparent 55%),
+          var(--bg);
+        color: var(--txt);
+      }
+
+      /* ===== Header ===== */
+      .header {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        backdrop-filter: saturate(120%) blur(8px);
+        background: linear-gradient(
+          180deg,
+          rgba(13, 22, 50, 0.85),
+          rgba(13, 18, 40, 0.6)
+        );
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      }
+      .header-inner {
+        justify-content: space-between;
+        max-width: 1200px;
+        margin: auto;
+        padding: 14px 20px;
+        display: flex;
+        align-items: center;
+        gap: 18px;
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+      }
+      .logo-badge {
+        width: 38px;
+        height: 38px;
+        border-radius: 12px;
+        background: conic-gradient(
+          from 220deg,
+          #ffe08a,
+          #ffd34d,
+          #ffb33b,
+          #ffe08a
+        );
+        display: grid;
+        place-items: center;
+        color: #1a1300;
+        font-weight: 900;
+        font-size: 18px;
+        box-shadow: 0 6px 18px rgba(255, 211, 77, 0.35);
+      }
+      .logo-title {
+        font-weight: 900;
+        letter-spacing: 0.5px;
+        font-size: 22px;
+        background: linear-gradient(90deg, #fff 0%, #ffe08a 40%, #ffd34d 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .nav {
+        margin-left: 16px;
+        display: flex;
+        gap: 18px;
+        flex: 1;
+        flex-wrap: wrap;
+      }
+      .nav a {
+        color: var(--muted);
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 14px;
+        padding: 8px 10px;
+        border-radius: 10px;
+      }
+      .nav a:hover {
+        color: #fff;
+        background: rgba(255, 255, 255, 0.06);
+      }
+      .actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .btn {
+        appearance: none;
+        border: 0;
+        cursor: pointer;
+        font-weight: 700;
+        padding: 9px 14px;
+        border-radius: 12px;
+      }
+      .btn-ghost {
+        background: rgba(255, 255, 255, 0.06);
+        color: #fff;
+      }
+      .btn-ghost:hover {
+        background: rgba(255, 255, 255, 0.12);
+      }
+      .btn-gold {
+        background: linear-gradient(90deg, #ffe08a, #ffd34d);
+        color: #1a1300;
+        box-shadow: 0 6px 16px rgba(255, 211, 77, 0.35);
+      }
+      .lang {
+        color: var(--muted);
+        font-size: 13px;
+        padding: 0 8px;
+      }
+
+      /* ===== Layout ===== */
+      .wrapper {
+        max-width: 1200px;
+        margin: 24px auto 60px;
+        padding: 0 20px;
+      }
+      .section {
+        margin-bottom: 30px;
+      }
+      .section .title {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 6px 0 14px;
+        font-weight: 800;
+        letter-spacing: 0.5px;
+      }
+      .title .thumb {
+        width: 22px;
+        height: 22px;
+        border-radius: 8px;
+        background: linear-gradient(135deg, #60f3d2, #4dd4ff);
+        display: grid;
+        place-items: center;
+        color: #002;
+        font-size: 13px;
+        font-weight: 900;
+      }
+
+      /* ===== Cards ===== */
+      .card,
+      .card-lg {
+        position: relative;
+        overflow: hidden;
+        border-radius: var(--radius);
+        background: linear-gradient(180deg, var(--card), var(--card-2));
+        box-shadow: var(--shadow);
+        isolation: isolate;
+      }
+      .card::before,
+      .card-lg::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.02),
+          rgba(255, 255, 255, 0)
+        );
+        z-index: 1;
+      }
+      .badge {
+        position: absolute;
+        left: 10px;
+        top: 10px;
+        z-index: 2;
+        padding: 6px 10px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 800;
+        background: rgba(0, 0, 0, 0.45);
+        color: #fff;
+        backdrop-filter: blur(4px);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+      }
+      .card img,
+      .card-lg img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        filter: saturate(110%);
+        transition: transform 0.35s ease;
+      }
+      .card:hover img,
+      .card-lg:hover img {
+        transform: scale(1.03);
+      }
+      .card .label,
+      .card-lg .label {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 2;
+        padding: 10px 14px;
+        background: linear-gradient(
+          180deg,
+          rgba(0, 0, 0, 0),
+          rgba(0, 0, 0, 0.55)
+        );
+        font-weight: 700;
+        font-size: 14px;
+        color: #fff;
+      }
+
+      /* 真人 區左側：大卡 + 小卡群 */
+      .live-grid {
+        display: grid;
+        gap: 16px;
+        grid-template-columns: 2fr 1fr 1fr;
+        grid-auto-rows: 160px;
+      }
+      .live-grid .card-lg {
+        grid-row: span 2;
+      }
+
+      /* 電子 區：多卡片 */
+      .slot-grid {
+        display: grid;
+        gap: 16px;
+        grid-template-columns: repeat(6, 1fr);
+      }
+      .slot-grid .card {
+        aspect-ratio: 1 / 1;
+      }
+
+      /* Ribbons（模擬右上角小角標） */
+      .ribbon {
+        position: absolute;
+        right: -30px;
+        top: 12px;
+        rotate: 35deg;
+        z-index: 3;
+        background: linear-gradient(90deg, #ffe08a, #ffd34d);
+        color: #1a1300;
+        font-weight: 900;
+        font-size: 11px;
+        padding: 4px 38px;
+        box-shadow: 0 5px 12px rgba(255, 211, 77, 0.35);
+        border: 1px solid rgba(0, 0, 0, 0.15);
+      }
+
+      /* ===== Footer ===== */
+      footer {
+        margin-top: 40px;
+        padding: 26px 20px;
+        text-align: center;
+        color: var(--muted);
+        font-size: 13px;
+        border-top: 1px solid rgba(255, 255, 255, 0.06);
+      }
+
+      /* ===== Responsive ===== */
+      @media (max-width: 1100px) {
+        .slot-grid {
+          grid-template-columns: repeat(4, 1fr);
+        }
+      }
+      @media (max-width: 900px) {
+        .grid-2 {
+          grid-template-columns: 1fr;
+        }
+        .sport-grid .card-lg {
+          height: 220px;
+        }
+      }
+      @media (max-width: 640px) {
+        .live-grid {
+          grid-template-columns: 1fr 1fr;
+          grid-auto-rows: 140px;
+        }
+        .live-grid .card-lg {
+          grid-row: auto;
+          grid-column: 1 / -1;
+          height: 220px;
+        }
+        .sport-grid {
+          grid-template-columns: 1fr;
+          grid-auto-rows: 160px;
+        }
+        .slot-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      .top {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        margin-bottom: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ===== Header ===== -->
+    <header class="header">
+      <div class="header-inner">
+        <a class="logo" href="#">
+          <div class="logo-badge">N9</div>
+          <div class="logo-title">NOVA9</div>
+        </a>
+        <div class="right">
+          <div class="top">
+            <div class="actions">
+              <button class="btn btn-ghost">玩家登入</button>
+              <button class="btn btn-gold">免費註冊</button>
+            </div>
+          </div>
+          <div class="bottom">
+            <nav class="nav">
+              <a href="#">電子</a>
+              <a href="#">真人</a>
+              <a href="#">捕魚</a>
+              <a href="#">棋牌</a>
+              <a href="#">體育</a>
+              <a href="#">彩票</a>
+              <a href="#">優惠活動</a>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="wrapper">
+      <!-- ===== 上方左右兩塊 ===== -->
+      <div class="grid-2 section">
+        <!-- 左：真人 -->
+        <div>
+          <div class="title">
+            <span class="thumb">👍</span><span>真人</span>
+          </div>
+          <div class="live-grid">
+            <a class="card-lg" href="#">
+              <span class="badge">Evolution</span>
+              <span class="ribbon">推薦</span>
+              <img
+                loading="lazy"
+                src="https://picsum.photos/id/1050/900/700"
+                alt=""
+              />
+              <div class="label">Evolution</div>
+            </a>
+
+            <a class="card" href="#">
+              <img
+                loading="lazy"
+                src="https://picsum.photos/id/1011/500/500"
+                alt=""
+              />
+              <div class="label">Dream Gaming</div>
+            </a>
+            <a class="card" href="#">
+              <img
+                loading="lazy"
+                src="https://picsum.photos/id/1012/500/500"
+                alt=""
+              />
+              <div class="label">Sexy Gaming</div>
+            </a>
+            <a class="card" href="#">
+              <img
+                loading="lazy"
+                src="https://picsum.photos/id/1015/500/500"
+                alt=""
+              />
+              <div class="label">Big Gaming</div>
+            </a>
+            <a class="card" href="#">
+              <img
+                loading="lazy"
+                src="https://picsum.photos/id/1025/500/500"
+                alt=""
+              />
+              <div class="label">MG Titanium</div>
+            </a>
+            <a class="card" href="#">
+              <img
+                loading="lazy"
+                src="https://picsum.photos/id/1035/500/500"
+                alt=""
+              />
+              <div class="label">PlayAce</div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== 電子 區 ===== -->
+      <section class="section">
+        <div class="title"><span class="thumb">👍</span><span>電子</span></div>
+        <div class="slot-grid">
+          <a class="card" href="#">
+            <span class="badge">CQ9</span>
+            <img
+              loading="lazy"
+              src="https://picsum.photos/id/1060/600/600"
+              alt=""
+            />
+            <div class="label">CQ9</div>
+          </a>
+          <a class="card" href="#">
+            <span class="badge">NETENT</span>
+            <img
+              loading="lazy"
+              src="https://picsum.photos/id/1069/600/600"
+              alt=""
+            />
+            <div class="label">NETENT</div>
+          </a>
+          <a class="card" href="#">
+            <span class="badge">Spadegaming</span>
+            <img
+              loading="lazy"
+              src="https://picsum.photos/id/1074/600/600"
+              alt=""
+            />
+            <div class="label">Spadegaming</div>
+          </a>
+          <a class="card" href="#">
+            <span class="badge">AvatarUX</span>
+            <img
+              loading="lazy"
+              src="https://picsum.photos/id/1080/600/600"
+              alt=""
+            />
+            <div class="label">AvatarUX</div>
+          </a>
+          <a class="card" href="#">
+            <span class="badge">QOG</span>
+            <img
+              loading="lazy"
+              src="https://picsum.photos/id/1084/600/600"
+              alt=""
+            />
+            <div class="label">QOG</div>
+          </a>
+          <a class="card" href="#">
+            <span class="badge">Blueprint</span>
+            <img
+              loading="lazy"
+              src="https://picsum.photos/id/1081/600/600"
+              alt=""
+            />
+            <div class="label">Blueprint</div>
+          </a>
+
+          <a class="card" href="#">
+            <span class="badge">Dragoon</span>
+            <img
+              loading="lazy"
+              src="https://picsum.photos/id/109/600/600"
+              alt=""
+            />
+            <div class="label">Dragoon</div>
+          </a>
+          <a class="card" href="#">
+            <span class="badge">GEMINI</span>
+            <img
+              loading="lazy"
+              src="https://picsum.photos/id/111/600/600"
+              alt=""
+            />
+            <div class="label">GEMINI</div>
+          </a>
+          <a class="card" href="#">
+            <span class="badge">BNG</span>
+            <img
+              loading="lazy"
+              src="https://picsum.photos/id/112/600/600"
+              alt=""
+            />
+            <div class="label">BNG</div>
+          </a>
+          <a class="card" href="#">
+            <span class="badge">JDB</span>
+            <img
+              loading="lazy"
+              src="https://picsum.photos/id/113/600/600"
+              alt=""
+            />
+            <div class="label">JDB</div>
+          </a>
+          <a class="card" href="#">
+            <span class="badge">EVO</span>
+            <img
+              loading="lazy"
+              src="https://picsum.photos/id/114/600/600"
+              alt=""
+            />
+            <div class="label">EVO</div>
+          </a>
+          <a class="card" href="#">
+            <span class="badge">JILI</span>
+            <img
+              loading="lazy"
+              src="https://picsum.photos/id/115/600/600"
+              alt=""
+            />
+            <div class="label">JILI</div>
+          </a>
+          <a class="card" href="#">
+            <span class="badge">Habanero</span>
+            <img
+              loading="lazy"
+              src="https://picsum.photos/id/116/600/600"
+              alt=""
+            />
+            <div class="label">Habanero</div>
+          </a>
+          <a class="card" href="#">
+            <span class="badge">Fast Spin</span>
+            <img
+              loading="lazy"
+              src="https://picsum.photos/id/117/600/600"
+              alt=""
+            />
+            <div class="label">Fast Spin</div>
+          </a>
+          <a class="card" href="#">
+            <span class="badge">Hacksaw</span>
+            <img
+              loading="lazy"
+              src="https://picsum.photos/id/118/600/600"
+              alt=""
+            />
+            <div class="label">Hacksaw</div>
+          </a>
+          <a class="card" href="#">
+            <span class="badge">CG</span>
+            <img
+              loading="lazy"
+              src="https://picsum.photos/id/119/600/600"
+              alt=""
+            />
+            <div class="label">Slot Lobby</div>
+          </a>
+        </div>
+      </section>
+    </div>
+
+    <footer>© 2025 NOVA9 Demo — 僅供版型展示（圖片來源：Picsum）</footer>
+  </body>
+</html>

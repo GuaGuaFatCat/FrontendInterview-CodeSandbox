@@ -1,0 +1,16 @@
+{
+    "name": "frontend-interview-code-sandbox",
+    "private": true,
+    "workspaces": ["nuxt3-app"],
+    "scripts": {
+      "install:nuxt": "npm install -w nuxt3-app --no-audit --no-fund",
+      "start": "npm run dev -w nuxt3-app",
+      "dev": "npm run dev -w nuxt3-app",
+      "build": "npm run build -w nuxt3-app",
+      "preview": "npm run preview -w nuxt3-app"
+    },
+    "engines": {
+      "node": ">=22.0.0"
+    }
+  }
+  
